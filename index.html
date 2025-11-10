@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="gu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mitu — Login</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header"><h1>Mitu<span class="accent">26</span></h1><p class="subtitle">FastGrow-style SMM Panel</p></header>
+    <section class="card auth-card">
+      <div class="col">
+        <h2>Register</h2>
+        <input id="regEmail" type="email" placeholder="Email" />
+        <input id="regPassword" type="password" placeholder="Password" />
+        <button id="registerBtn" class="btn primary">Create account</button>
+      </div>
+      <div class="col">
+        <h2>Login</h2>
+        <input id="loginEmail" type="email" placeholder="Email" />
+        <input id="loginPassword" type="password" placeholder="Password" />
+        <button id="loginBtn" class="btn">Sign in</button>
+      </div>
+    </section>
+    <footer class="footer">Contact: <a href="https://wa.me/917698193816">WhatsApp</a> • <a href="https://instagram.com/mitu_thakor_2602">Instagram</a></footer>
+  </main>
+  <script type="module">
+    import { initAuth, waitForAuth } from './js/auth.js';
+    initAuth();
+    await waitForAuth();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="gu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mitu — Dashboard</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <nav class="topbar"><div class="brand">Mitu26</div><div id="userArea">—</div></nav>
+  <main class="container">
+    <section class="grid">
+      <aside class="card sidebar">
+        <h3>Account</h3>
+        <p id="userEmail">Checking...</p>
+        <p>Balance: <strong id="balance">₹0</strong></p>
+        <button id="logout" class="btn">Logout</button>
+        <a id="adminLink" href="admin.html" class="btn hidden">Admin Panel</a>
+      </aside>
+
+      <div class="card content">
+        <h2>Add Fund</h2>
+        <img id="qrImg" alt="QR" style="max-width:220px" />
+        <p id="upiText"></p>
+        <p id="payDesc" class="muted"></p>
+        <input id="fundAmount" type="number" placeholder="Amount (₹)" />
+        <input id="fundUtr" type="text" placeholder="UTR / Transaction ID" />
+        <select id="fundMethod"><option>GPay</option><option>PhonePe</option><option>Paytm</option></select>
+        <button id="sendFund" class="btn primary">Submit Fund Request</button>
+
+        <hr/>
+        <h2>Place Order</h2>
+        <select id="serviceSelect"></select>
+        <input id="orderLink" placeholder="Target link or username" />
+        <input id="orderQty" type="number" placeholder="Quantity" />
+        <p>Total: <strong id="totalCharge">₹0</strong></p>
+        <button id="placeOrder" class="btn primary">Place Order</button>
+
+        <hr/>
+        <h3>Your Orders</h3>
+        <ul id="ordersList" class="list"></ul>
+      </div>
+    </section>
+  </main>
+  <script type="module">import { initDashboard } from './js/dashboard.js'; initDashboard();</script>
+</body>
+</html>

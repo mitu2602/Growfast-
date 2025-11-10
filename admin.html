@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="gu">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mitu — Admin</title><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+  <nav class="topbar"><div class="brand">Mitu26</div><div id="userArea">Admin</div></nav>
+  <main class="container">
+    <section class="card">
+      <h2>Payment Settings</h2>
+      <input id="adminUpi" placeholder="UPI ID" />
+      <input id="adminQrUrl" placeholder="QR image URL (optional)" />
+      <textarea id="adminDesc" rows="3" placeholder="Payment description"></textarea>
+      <div class="row"><button id="savePayment" class="btn primary">Save</button><button id="regenQr" class="btn">Auto-generate QR</button></div>
+    </section>
+
+    <section class="card">
+      <h2>Services</h2>
+      <input id="serviceName" placeholder="Name" /><input id="servicePrice" type="number" placeholder="Price per unit (₹)" />
+      <input id="serviceMin" type="number" placeholder="Min qty" /><input id="serviceMax" type="number" placeholder="Max qty" />
+      <select id="serviceStatus"><option value="active">active</option><option value="inactive">inactive</option></select>
+      <button id="addService" class="btn primary">Add Service</button>
+      <table id="serviceTable"><tr><th>Name</th><th>Price</th><th>Min</th><th>Max</th><th>Status</th><th>Action</th></tr></table>
+    </section>
+
+    <section class="card">
+      <h2>Live Orders</h2>
+      <ul id="adminOrdersList"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Live Site Content</h2>
+      <textarea id="siteContentEditor" rows="6"></textarea><br/>
+      <button id="saveContentBtn" class="btn primary">Save Content</button>
+    </section>
+  </main>
+  <script type="module">
+    import { auth, db } from './js/firebase.js';
+    import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js';
+    import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js';
+    onAuthStateChanged(auth, async user=>{
+      if(!user) { window.location='index.html'; return; }
+      try{
+        const uRef = doc(db,'users',user.email); const uSnap = await getDoc(uRef);
+        const data = uSnap.exists()?uSnap.data():null;
+        if(!data || data.role!=='admin'){ alert('Unauthorized'); window.location='index.html'; return; }
+        import('./js/admin.js').then(m=>m.initAdmin());
+      }catch(e){ console.error(e); window.location='index.html'; }
+    });
+  </script>
+</body>
+</html>
